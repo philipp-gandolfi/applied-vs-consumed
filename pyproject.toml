@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "applied-vs-consumed"
+version = "0.1.0"
+description = "One almond region, two water quantities kept apart: water applied to the field and water the crop consumed, in a notebook on an OpenET-style table."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+# The tool itself needs only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6", "nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6"]
+
+[project.scripts]
+applied-vs-consumed = "applied_vs_consumed.cli:main"
+
+[project.urls]
+Source = "https://github.com/philipp-gandolfi/applied-vs-consumed"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+applied_vs_consumed = ["data/*.csv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["applied_vs_consumed"]
+
+[[tool.mypy.overrides]]
+module = ["nbformat", "nbformat.*", "nbclient", "nbclient.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
